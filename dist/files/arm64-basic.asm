@@ -1,0 +1,3 @@
+MOV X0, #12
+MOV X1, #7
+ADD X0, X0, X1

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "misc-01",
+    "category": "Misc",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "Base64の秘密",
+      "Base64 secret"
+    ],
+    "prompt": [
+      "文字列をデコードしてFlagを探そう。",
+      "Decode this string to find the flag."
+    ],
+    "data": "ZmxhZ3tqdW5fbGFifQ==",
+    "hint": [
+      "末尾の == はパディング。Mac: printf %s \"文字列\" | base64 -D",
+      "Padding == suggests Base64. Linux: printf %s \"string\" | base64 -d"
+    ],
+    "explanation": [
+      "Base64は6ビット単位の符号化。暗号ではない。",
+      "Base64 encodes 6-bit groups; it is not encryption."
+    ],
+    "answer": "600c4eb70b6d69df2b9c0b8c58d286749e33093f2108d56fd2242ddebe02ff06",
+    "file": "base64.txt"
+  },
+  {
+    "id": "misc-02",
+    "category": "Misc",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "16進数の秘密",
+      "Hexadecimal secret"
+    ],
+    "prompt": [
+      "16進数のバイト列をASCIIに変換。",
+      "Convert hexadecimal bytes to ASCII."
+    ],
+    "data": "66 6c 61 67 7b 68 65 78 5f 62 79 74 65 73 7d",
+    "hint": [
+      "Mac/Linux: xxd -r -p",
+      "Use xxd -r -p on Mac/Linux."
+    ],
+    "explanation": [
+      "1バイトは16進数2桁。ASCII文字へ戻す。",
+      "Each byte is two hex digits. Decode them as ASCII."
+    ],
+    "answer": "ff311eb48bb2054823a8c94edba9e9eddb2cbe651ccdff6f74fec79d814eaa6d",
+    "file": "hex.txt"
+  },
+  {
+    "id": "misc-03",
+    "category": "Misc",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "二重エンコード",
+      "Two encoding layers"
+    ],
+    "prompt": [
+      "16進数とBase64の二段階を逆にたどる。",
+      "Reverse two encoding layers: hex and Base64."
+    ],
+    "data": "5a6d78685a33747359586c6c636e4e39",
+    "hint": [
+      "まず16進数から文字列へ。それからBase64。",
+      "Decode hex first, then Base64."
+    ],
+    "explanation": [
+      "エンコードは順序を逆にして元に戻す。",
+      "Reverse encodings in the opposite order."
+    ],
+    "answer": "5dabe98ef65625f54ec661d62ddb990930e3b3bf8c2cf4aab5ffc60d6ddfc2b3",
+    "file": "layers.txt"
+  },
+  {
+    "id": "web-01",
+    "category": "Web",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "HTTPレスポンス",
+      "HTTP response"
+    ],
+    "prompt": [
+      "架空のHTTP応答からカスタムヘッダーのFlagを探す。",
+      "Find the flag in a custom header of this synthetic response."
+    ],
+    "data": "HTTP/1.1 200 OK\nContent-Type: text/plain\nX-Lab-Token: flag{http_headers}\n\nhello",
+    "hint": [
+      "空行より上はヘッダー。",
+      "Headers appear before the blank line."
+    ],
+    "explanation": [
+      "HTTPはヘッダーと本文を分ける。秘密情報を不要なヘッダーに入れない。",
+      "HTTP separates headers and body. Avoid leaking secrets in headers."
+    ],
+    "answer": "ce6007457774a49275f1479dfd4ef75410916b6c221486f45195cc81f068e85f",
+    "file": "http-response.txt"
+  },
+  {
+    "id": "web-02",
+    "category": "Web",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "Cookieの属性",
+      "Cookie attributes"
+    ],
+    "prompt": [
+      "この架空のCookieに不足している、JavaScriptからの読み取りを制限する属性を小文字でflag{属性}として提出。",
+      "Submit flag{attribute} in lowercase for the missing attribute that prevents JavaScript reading the cookie."
+    ],
+    "data": "Set-Cookie: session=demo; Secure; SameSite=Lax; Path=/",
+    "hint": [
+      "SecureはHTTPS限定。もう一つは Http から始まる。",
+      "Secure restricts HTTPS. The other attribute starts with Http."
+    ],
+    "explanation": [
+      "HttpOnlyはスクリプトからのCookieアクセスを制限する。万能のXSS対策ではない。",
+      "HttpOnly limits script access to cookies; it does not prevent all XSS."
+    ],
+    "answer": "7413e05e15bd7d6c7317837a2027b5c89c14cfd77a642b02f1a347acc2b30190",
+    "file": "cookie.txt"
+  },
+  {
+    "id": "web-03",
+    "category": "Web",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "認可ログレビュー",
+      "Authorization log review"
+    ],
+    "prompt": [
+      "架空のアクセス監査で、所有者と閲覧者が異なるのに許可されたレコードIDをflag{ID}で提出。",
+      "Find the record ID allowed despite different actor and owner. Submit flag{ID}."
+    ],
+    "data": "id,actor,owner,decision\nR101,u1,u1,allow\nR102,u2,u3,deny\nR103,u2,u2,allow\nR104,u4,u7,allow",
+    "hint": [
+      "actor と owner が異なる allow を探す。",
+      "Find allow where actor differs from owner."
+    ],
+    "explanation": [
+      "認証済みでも対象リソースへの認可が必要。所有権チェックの欠落を監査する。",
+      "Authentication does not replace object-level authorization. Audit ownership checks."
+    ],
+    "answer": "ff7505e8a828dd03888b6bec44e3403cb57012e70b450424aefa0580f46a05f4",
+    "file": "auth-audit.csv"
+  },
+  {
+    "id": "for-01",
+    "category": "Forensics",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "ログの痕跡",
+      "Log traces"
+    ],
+    "prompt": [
+      "合成ログからFlagを見つけよう。",
+      "Find the flag in a synthetic log."
+    ],
+    "data": "09:00 INFO lab startup\n09:01 INFO status=healthy\n09:02 DEBUG marker=flag{log_trace}\n09:03 INFO shutdown",
+    "hint": [
+      "markerという項目に注目。",
+      "Look at the marker field."
+    ],
+    "explanation": [
+      "ログに機密情報が残ることがある。デバッグ出力を監査しよう。",
+      "Logs can contain sensitive data. Review debug output."
+    ],
+    "answer": "4a04b3f5e7174600675b1ee34f4a7e051ffdb1d72893728fded06ba495110816",
+    "file": "lab.log"
+  },
+  {
+    "id": "for-02",
+    "category": "Forensics",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "UDPパケットの解析",
+      "UDP packet analysis"
+    ],
+    "prompt": [
+      "演習PCAPをダウンロードし、WiresharkでUDPペイロードを読む。",
+      "Download the practice PCAP and inspect its UDP payload in Wireshark."
+    ],
+    "data": "PCAP • Ethernet / IPv4 / UDP\n192.0.2.10 → 192.0.2.20",
+    "hint": [
+      "WiresharkのUDPデータ欄、または strings ファイル名。",
+      "Inspect UDP data in Wireshark, or run strings on the file."
+    ],
+    "explanation": [
+      "UDPはデータグラムを運ぶ。これは合成した通信で実ネットワークは使用していない。",
+      "UDP carries datagrams. This synthetic capture uses no live network."
+    ],
+    "answer": "2994d1364912710e0c244ce60c230af5425bb6ddeabf625168eb6c58d186253f",
+    "file": "toy-udp.pcap"
+  },
+  {
+    "id": "for-03",
+    "category": "Forensics",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "PNGメタデータ",
+      "PNG metadata"
+    ],
+    "prompt": [
+      "画像の見た目ではなく内部チャンクを調べる。",
+      "Examine the internal chunks rather than the visible image."
+    ],
+    "data": "PNG • 64 × 64 • RGB",
+    "hint": [
+      "strings mystery.png または ExifTool。",
+      "Try strings mystery.png or ExifTool."
+    ],
+    "explanation": [
+      "PNGのtEXtチャンクは文字情報を保存できる。共有前にメタデータを確認しよう。",
+      "PNG tEXt chunks may store textual metadata. Review metadata before sharing."
+    ],
+    "answer": "c9a15b0bbcd41f59f749be339f2b897fb9613802845951cb462f4f0c09a55e00",
+    "file": "mystery.png"
+  },
+  {
+    "id": "crypto-01",
+    "category": "Crypto",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "シーザー暗号",
+      "Caesar cipher"
+    ],
+    "prompt": [
+      "英小文字だけ3文字ずらした文字列を戻す。記号はそのまま。",
+      "Reverse a shift of 3 on lowercase letters. Leave punctuation unchanged."
+    ],
+    "data": "iodj{fdhvdu}",
+    "hint": [
+      "dをa、eをbに戻す。",
+      "Map d back to a, e to b."
+    ],
+    "explanation": [
+      "固定シフトの古典暗号。現代の安全な暗号ではない。",
+      "A fixed-shift classical cipher, not modern secure encryption."
+    ],
+    "answer": "b39a4196c0edbe4e2fcbc681626a5a30d5f73e356841a872a77148378e2832d7",
+    "file": "caesar.txt"
+  },
+  {
+    "id": "crypto-02",
+    "category": "Crypto",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "ハッシュ照合",
+      "Hash comparison"
+    ],
+    "prompt": [
+      "候補 lab, test, demo のうちSHA-256が一致するものをflag{候補}で提出。",
+      "Compare SHA-256 of lab, test, demo and submit flag{candidate}."
+    ],
+    "data": "a51146d38077ff992eba84cf1d5e9b249073503eb74868699016153b031a38f7",
+    "hint": [
+      "Mac: printf %s lab | shasum -a 256 （改行なし）",
+      "Use printf %s lab | shasum -a 256 (no newline)."
+    ],
+    "explanation": [
+      "ハッシュは一般に逆変換できないが、既知の候補は照合できる。",
+      "Hashes are not generally reversible, but known candidates can be compared."
+    ],
+    "answer": "738a6809187c9782dd11669436f14f4a72c6e3455d7eac4702d645b528a1cdb7",
+    "file": "sha256.txt"
+  },
+  {
+    "id": "crypto-03",
+    "category": "Crypto",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "小さなRSAモデル",
+      "Toy RSA model"
+    ],
+    "prompt": [
+      "p=5, q=11, e=3, d=27, 暗号文 c=8。m=c^d mod n を求めflag{m}で提出。",
+      "Given p=5, q=11, e=3, d=27, ciphertext c=8; compute m=c^d mod n and submit flag{m}."
+    ],
+    "data": "n = p × q = 55\nc = 8\nd = 27",
+    "hint": [
+      "Python: pow(8, 27, 55)",
+      "Python: pow(8, 27, 55)"
+    ],
+    "explanation": [
+      "RSAの教科書モデルを用いた剰余累乗。実用RSAの鍵サイズやパディングには不適切。",
+      "Textbook modular exponentiation, not practical RSA key sizes or padding."
+    ],
+    "answer": "9d07f357d7ed03d4cc5a16d23572708c4e6140693849cd3020189d6803aa58d9",
+    "file": "rsa-toy.txt"
+  },
+  {
+    "id": "rev-01",
+    "category": "Reversing",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "ARM64レジスタ",
+      "ARM64 registers"
+    ],
+    "prompt": [
+      "命令の終了時点でx0はいくつ？flag{数値}。",
+      "What is x0 after these instructions? Submit flag{number}."
+    ],
+    "data": "MOV X0, #12\nMOV X1, #7\nADD X0, X0, X1",
+    "hint": [
+      "ADDは第2・第3オペランドを足して第1へ。",
+      "ADD sums operands 2 and 3 into operand 1."
+    ],
+    "explanation": [
+      "レジスタ間の加算を追うとx0は19。",
+      "Tracking register arithmetic yields x0 = 19."
+    ],
+    "answer": "0c4c65e38787295ffacc0f03415572dfc429a3610786916b4780e915f596b643",
+    "file": "arm64-basic.asm"
+  },
+  {
+    "id": "rev-02",
+    "category": "Reversing",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "分岐を読む",
+      "Trace a branch"
+    ],
+    "prompt": [
+      "次の疑似ARM64コードの RET 時点のX0をflag{数値}で提出。",
+      "Trace the pseudo-ARM64 code and submit flag{number} for X0 at RET."
+    ],
+    "data": "MOV X0, #3\nCMP X0, #3\nB.EQ equal\nMOV X0, #9\nRET\nequal:\nMOV X0, #42\nRET",
+    "hint": [
+      "CMPが等しい時B.EQが分岐する。",
+      "B.EQ branches when CMP finds equality."
+    ],
+    "explanation": [
+      "比較によって条件フラグが設定され、等しいラベルへ分岐する。",
+      "CMP sets condition flags; the equal branch executes."
+    ],
+    "answer": "df4c238c88d0fdd8600f23f69de3582dc86834f74ae0be4fa48bb968274b5700",
+    "file": "arm64-branch.asm"
+  },
+  {
+    "id": "rev-03",
+    "category": "Reversing",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "リトルエンディアン",
+      "Little endian"
+    ],
+    "prompt": [
+      "低いアドレスからの4バイトを符号なし32bit整数として16進数（小文字、0xなし）でflag{値}へ。",
+      "Interpret these bytes from low address as a little-endian uint32. Submit flag{lowercase hex without 0x}."
+    ],
+    "data": "Address     Bytes\n0x1000      78 56 34 12",
+    "hint": [
+      "最も低いアドレスが最下位バイト。",
+      "The lowest address stores the least significant byte."
+    ],
+    "explanation": [
+      "リトルエンディアンでは78が最下位、12が最上位。",
+      "In little endian, 78 is least significant and 12 is most significant."
+    ],
+    "answer": "d4b5f52bec6a04a267b1db6e0bf3fd68d07f05f377273d35f3cfc1e3c89cf97a",
+    "file": "memory-hex.txt"
+  },
+  {
+    "id": "pwn-01",
+    "category": "Pwn",
+    "level": 1,
+    "points": 100,
+    "title": [
+      "境界チェック",
+      "Bounds check"
+    ],
+    "prompt": [
+      "安全な配列モデル。8バイトの配列の最後の有効インデックスをflag{数値}で。",
+      "For an 8-byte array, submit the last valid index as flag{number}."
+    ],
+    "data": "uint8_t buf[8];\n// valid indices: 0 ... ?",
+    "hint": [
+      "インデックスは0から始まる。",
+      "Indices start at zero."
+    ],
+    "explanation": [
+      "0〜7だけが有効。境界チェックは範囲外アクセスを防ぐ。",
+      "Only 0–7 are valid. Bounds checks prevent out-of-range access."
+    ],
+    "answer": "5583b3ce3b42644490f323edfc1da538d0c41d26ce150a65e700b3b6d11f651f",
+    "file": "bounds.c"
+  },
+  {
+    "id": "pwn-02",
+    "category": "Pwn",
+    "level": 2,
+    "points": 200,
+    "title": [
+      "スタック診断",
+      "Stack diagnosis"
+    ],
+    "prompt": [
+      "合成されたメモリマップでスタックの開始アドレス（0xなし）をflag{値}で提出。",
+      "Find the stack start address in this synthetic map; submit flag{hex without 0x}."
+    ],
+    "data": "1000-2000 r-x code\n3000-4000 rw- heap\n7000-8000 rw- stack",
+    "hint": [
+      "stackと書かれた行の最初の値。",
+      "First value on the stack row."
+    ],
+    "explanation": [
+      "スタック領域は関数呼出しやローカル変数などに使われる。",
+      "Stack regions hold function call state and local values."
+    ],
+    "answer": "10c4ca146002cd4c1c86945ae809c916ff9e610c0f557d1e24cda156547b013e",
+    "file": "memory-map.txt"
+  },
+  {
+    "id": "pwn-03",
+    "category": "Pwn",
+    "level": 3,
+    "points": 350,
+    "title": [
+      "メモリ保護の監査",
+      "Memory protection audit"
+    ],
+    "prompt": [
+      "架空のマップで書込可能かつ実行可能なページの開始アドレス（0xなし）をflag{値}で。",
+      "Find the writable and executable page in this synthetic map. Submit flag{hex without 0x}."
+    ],
+    "data": "1000-2000 r-x text\n2000-3000 r-- rodata\n3000-4000 rw- data\n5000-6000 rwx demo",
+    "hint": [
+      "wとxが両方付いている行を探す。",
+      "Look for both w and x permissions."
+    ],
+    "explanation": [
+      "W^X方針では書込み可能なページを同時に実行可能にしない。権限監査は防御に役立つ。",
+      "W^X prevents pages from being writable and executable simultaneously. Audit page permissions defensively."
+    ],
+    "answer": "f1701823e9d789c2d78a7fb28a0c1f74c8bf35754d1b04f7fead039c07d2d0f9",
+    "file": "permissions.txt"
+  }
+]

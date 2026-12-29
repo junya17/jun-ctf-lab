@@ -1,0 +1,4 @@
+1000-2000 r-x text
+2000-3000 r-- rodata
+3000-4000 rw- data
+5000-6000 rwx demo
